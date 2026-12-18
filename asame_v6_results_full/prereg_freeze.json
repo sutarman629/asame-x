@@ -1,0 +1,607 @@
+{
+  "created_utc": "2026-12-13T11:29:19Z",
+  "env": {
+    "python": "3.11.7",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.0",
+    "torch": "2.13.0+cu130",
+    "platform": "Linux-6.12.88+deb13-amd64-x86_64-with-glibc2.41",
+    "n_cpu": 48
+  },
+  "power": {
+    "H2": {
+      "mean_log_ratio_v5": 0.29913539067176836,
+      "sd_log_ratio_v5": 0.09565960941006085,
+      "R_v5": 1.3486922114567947,
+      "N_needed": Infinity,
+      "N_available": 24
+    },
+    "H3": {
+      "mean_log_ratio_v5": 0.02926663905890689,
+      "sd_log_ratio_v5": 0.04647340918533993,
+      "R_v5": 1.029699115877655,
+      "N_needed": 36,
+      "N_available": 42
+    }
+  },
+  "design": {
+    "CFG": {
+      "EPOCHS": 400,
+      "PATIENCE": 30,
+      "BATCH": 128,
+      "LR": 0.001,
+      "WEIGHT_DECAY": 0.0001,
+      "HIDDEN": 64,
+      "K_FOLDS": 5,
+      "THRESH_UPDATE_EVERY": 5,
+      "WARMUP_EPOCHS": 20,
+      "MAX_N_REAL": 5000,
+      "N_TRAIN_LIST": [
+        1000,
+        4000
+      ],
+      "N_TRAIN_SYM": [
+        1000,
+        2000,
+        4000
+      ],
+      "VAL_FRAC": 0.15,
+      "TEST_FRAC": 0.15,
+      "NOISE_SCALE": 1.0,
+      "HUBER_K": 1.345,
+      "TUKEY_K": 4.685,
+      "ASAME_Q": 0.9,
+      "TAIL_Q": 0.9,
+      "NI_MARGIN": 0.05,
+      "ALPHA": 0.05,
+      "N_BOOT": 2000,
+      "MIN_REAL_N": 2000,
+      "MIN_REAL_SKEW": 1.0,
+      "MIN_REAL_DATASETS": 7
+    },
+    "CONF_SEEDS": [
+      153838,
+      811809,
+      379021,
+      106498,
+      629069,
+      386139,
+      738886,
+      870479,
+      396751,
+      477186,
+      259797,
+      148042,
+      199268,
+      297875,
+      305478,
+      366037,
+      162983,
+      880813,
+      665526,
+      286464,
+      350096,
+      482811,
+      222857,
+      986933,
+      341248,
+      730736,
+      152106,
+      289833,
+      276576,
+      468314
+    ],
+    "METHODS": [
+      "NN_MSE",
+      "NN_L1",
+      "NN_Huber",
+      "NN_Tukey",
+      "NN_ASAME",
+      "NN_ASAME_X",
+      "NN_ASAME_sym",
+      "GBM_L2",
+      "GBM_L1",
+      "Stack",
+      "Hyb_Resid_MSE",
+      "Hyb_Resid_L1",
+      "Hyb_Resid_ASAME_X"
+    ],
+    "NOISE_STD": {
+      "gamma05": [
+        0.227468211559786,
+        0.6108863263319224,
+        0.5
+      ],
+      "weibull07": [
+        0.5923901129521337,
+        1.4259335311680363,
+        1.2658235060572836
+      ],
+      "lognorm125": [
+        1.0,
+        1.8932181274047017,
+        2.184200810815618
+      ],
+      "burr12": [
+        1.0,
+        1.1547005383792515,
+        1.5707963267948963
+      ],
+      "neglognorm125": [
+        -1.0,
+        1.8932181274047022,
+        -2.184200810815618
+      ],
+      "neggamma05": [
+        -0.22746821156000305,
+        0.6108863263319934,
+        -0.5
+      ],
+      "skewnorm8": [
+        0.6744897494639612,
+        0.8319233250590976,
+        0.7917231978560846
+      ],
+      "gauss": [
+        0.0,
+        1.3489795003921634,
+        0.0
+      ],
+      "laplace": [
+        0.0,
+        1.3862943611198906,
+        0.0
+      ],
+      "t4": [
+        0.0,
+        1.4813941682253657,
+        0.0
+      ],
+      "t6": [
+        0.0,
+        1.4351163929828252,
+        0.0
+      ],
+      "logistic": [
+        0.0,
+        2.1972245773362196,
+        0.0
+      ],
+      "uniform": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "scalemix": [
+        0.0,
+        1.458701169959482,
+        0.0
+      ],
+      "contam": [
+        0.13971029888217168,
+        1.5568773639517066,
+        1.0
+      ]
+    },
+    "NOISE_SPEC": {
+      "gamma05": "gamma()[('a', 0.5)]",
+      "weibull07": "weibull_min()[('c', 0.7)]",
+      "lognorm125": "lognorm()[('s', 1.25)]",
+      "burr12": "burr12()[('c', 2), ('d', 1)]",
+      "neglognorm125": "Mirror(lognorm()[('s', 1.25)])",
+      "neggamma05": "Mirror(gamma()[('a', 0.5)])",
+      "skewnorm8": "skewnorm()[('a', 8)]",
+      "gauss": "norm()[]",
+      "laplace": "laplace()[]",
+      "t4": "t()[('df', 4)]",
+      "t6": "t()[('df', 6)]",
+      "logistic": "logistic()[]",
+      "uniform": "uniform()[('loc', -0.5), ('scale', 1.0)]",
+      "scalemix": "ScaleMix[('eps', 0.1), ('s', 3.0)]",
+      "contam": "Contam[('eps', 0.1), ('shift', 10.0)]"
+    },
+    "GROUPS": {
+      "strong_right": [
+        "gamma05",
+        "weibull07",
+        "lognorm125",
+        "burr12"
+      ],
+      "strong_left": [
+        "neglognorm125",
+        "neggamma05"
+      ],
+      "moderate": [
+        "skewnorm8"
+      ],
+      "symmetric": [
+        "gauss",
+        "laplace",
+        "logistic",
+        "t4",
+        "t6",
+        "scalemix",
+        "uniform"
+      ],
+      "contam": [
+        "contam"
+      ]
+    },
+    "HETERO_GROUPS": [
+      "moderate",
+      "strong_left",
+      "strong_right",
+      "symmetric"
+    ],
+    "NN_LOSSES": [
+      "MSE",
+      "L1",
+      "Huber",
+      "Tukey",
+      "ASAME",
+      "ASAME_X",
+      "ASAME_sym"
+    ],
+    "RESID_LOSSES": [
+      "MSE",
+      "L1",
+      "ASAME_X"
+    ],
+    "CANDIDATES": {
+      "brazilian_houses": {
+        "drop": [
+          "hoa_(BRL)",
+          "rent_amount_(BRL)",
+          "property_tax_(BRL)",
+          "fire_insurance_(BRL)"
+        ]
+      },
+      "health_insurance": {},
+      "cps88wages": {},
+      "miami_housing": {},
+      "superconductivity": {},
+      "fps_benchmark": {},
+      "Moneyball": {},
+      "Allstate_Claims_Severity": {},
+      "house_16H": {},
+      "Bike_Sharing_Demand": {},
+      "Mercedes_Benz_Greener_Manufacturing": {},
+      "video_transcoding": {},
+      "SGEMM_GPU_kernel_performance": {
+        "drop": [
+          "Run2",
+          "Run3",
+          "Run4"
+        ]
+      },
+      "medical_charges_nominal": {
+        "drop": [
+          "Average_Medicare_Payments"
+        ]
+      },
+      "appliances_energy_prediction": {
+        "drop": [
+          "rv1",
+          "rv2"
+        ]
+      },
+      "ames_housing": {},
+      "OnlineNewsPopularity": {
+        "drop": [
+          "url"
+        ]
+      },
+      "auction_verification": {}
+    },
+    "scenarios": [
+      "C_gamma05_hom_n1000",
+      "C_gamma05_het_n1000",
+      "C_weibull07_hom_n1000",
+      "C_weibull07_het_n1000",
+      "C_lognorm125_hom_n1000",
+      "C_lognorm125_het_n1000",
+      "C_burr12_hom_n1000",
+      "C_burr12_het_n1000",
+      "C_gamma05_hom_n4000",
+      "C_gamma05_het_n4000",
+      "C_weibull07_hom_n4000",
+      "C_weibull07_het_n4000",
+      "C_lognorm125_hom_n4000",
+      "C_lognorm125_het_n4000",
+      "C_burr12_hom_n4000",
+      "C_burr12_het_n4000",
+      "C_neglognorm125_hom_n1000",
+      "C_neglognorm125_het_n1000",
+      "C_neggamma05_hom_n1000",
+      "C_neggamma05_het_n1000",
+      "C_neglognorm125_hom_n4000",
+      "C_neglognorm125_het_n4000",
+      "C_neggamma05_hom_n4000",
+      "C_neggamma05_het_n4000",
+      "C_skewnorm8_hom_n1000",
+      "C_skewnorm8_het_n1000",
+      "C_skewnorm8_hom_n4000",
+      "C_skewnorm8_het_n4000",
+      "C_gauss_hom_n1000",
+      "C_gauss_het_n1000",
+      "C_laplace_hom_n1000",
+      "C_laplace_het_n1000",
+      "C_logistic_hom_n1000",
+      "C_logistic_het_n1000",
+      "C_t4_hom_n1000",
+      "C_t4_het_n1000",
+      "C_t6_hom_n1000",
+      "C_t6_het_n1000",
+      "C_scalemix_hom_n1000",
+      "C_scalemix_het_n1000",
+      "C_uniform_hom_n1000",
+      "C_uniform_het_n1000",
+      "C_gauss_hom_n2000",
+      "C_gauss_het_n2000",
+      "C_laplace_hom_n2000",
+      "C_laplace_het_n2000",
+      "C_logistic_hom_n2000",
+      "C_logistic_het_n2000",
+      "C_t4_hom_n2000",
+      "C_t4_het_n2000",
+      "C_t6_hom_n2000",
+      "C_t6_het_n2000",
+      "C_scalemix_hom_n2000",
+      "C_scalemix_het_n2000",
+      "C_uniform_hom_n2000",
+      "C_uniform_het_n2000",
+      "C_gauss_hom_n4000",
+      "C_gauss_het_n4000",
+      "C_laplace_hom_n4000",
+      "C_laplace_het_n4000",
+      "C_logistic_hom_n4000",
+      "C_logistic_het_n4000",
+      "C_t4_hom_n4000",
+      "C_t4_het_n4000",
+      "C_t6_hom_n4000",
+      "C_t6_het_n4000",
+      "C_scalemix_hom_n4000",
+      "C_scalemix_het_n4000",
+      "C_uniform_hom_n4000",
+      "C_uniform_het_n4000",
+      "C_contam_hom_n1000",
+      "C_contam_hom_n4000"
+    ],
+    "real": [
+      {
+        "id": "R_brazilian_houses",
+        "name": "brazilian_houses",
+        "data_id": 42688,
+        "version": "4",
+        "target": "total_(BRL)",
+        "n": 10692,
+        "p": 8,
+        "drop": [
+          "fire_insurance_(BRL)",
+          "hoa_(BRL)",
+          "property_tax_(BRL)",
+          "rent_amount_(BRL)"
+        ]
+      },
+      {
+        "id": "R_cps88wages",
+        "name": "cps88wages",
+        "data_id": 44984,
+        "version": "2",
+        "target": "wage",
+        "n": 28155,
+        "p": 6,
+        "drop": []
+      },
+      {
+        "id": "R_miami_housing",
+        "name": "miami_housing",
+        "data_id": 44983,
+        "version": "2",
+        "target": "SALE_PRC",
+        "n": 13932,
+        "p": 15,
+        "drop": []
+      },
+      {
+        "id": "R_fps_benchmark",
+        "name": "fps_benchmark",
+        "data_id": 44992,
+        "version": "2",
+        "target": "FPS",
+        "n": 24624,
+        "p": 43,
+        "drop": []
+      },
+      {
+        "id": "R_Allstate_Claims_Severity",
+        "name": "Allstate_Claims_Severity",
+        "data_id": 42571,
+        "version": "1",
+        "target": "loss",
+        "n": 188318,
+        "p": 130,
+        "drop": []
+      },
+      {
+        "id": "R_house_16H",
+        "name": "house_16H",
+        "data_id": 574,
+        "version": "1",
+        "target": "price",
+        "n": 22784,
+        "p": 16,
+        "drop": []
+      },
+      {
+        "id": "R_Bike_Sharing_Demand",
+        "name": "Bike_Sharing_Demand",
+        "data_id": 42712,
+        "version": "2",
+        "target": "count",
+        "n": 17379,
+        "p": 12,
+        "drop": []
+      },
+      {
+        "id": "R_Mercedes_Benz_Greener_Manufacturing",
+        "name": "Mercedes_Benz_Greener_Manufacturing",
+        "data_id": 42570,
+        "version": "2",
+        "target": "y",
+        "n": 4209,
+        "p": 376,
+        "drop": []
+      },
+      {
+        "id": "R_video_transcoding",
+        "name": "video_transcoding",
+        "data_id": 44974,
+        "version": "6",
+        "target": "utime",
+        "n": 68784,
+        "p": 18,
+        "drop": []
+      },
+      {
+        "id": "R_SGEMM_GPU_kernel_performance",
+        "name": "SGEMM_GPU_kernel_performance",
+        "data_id": 43144,
+        "version": "1",
+        "target": "Run1",
+        "n": 241600,
+        "p": 14,
+        "drop": [
+          "Run2",
+          "Run3",
+          "Run4"
+        ]
+      },
+      {
+        "id": "R_medical_charges_nominal",
+        "name": "medical_charges_nominal",
+        "data_id": 42559,
+        "version": "1",
+        "target": "Average_Total_Payments",
+        "n": 163065,
+        "p": 10,
+        "drop": [
+          "Average_Medicare_Payments"
+        ]
+      },
+      {
+        "id": "R_appliances_energy_prediction",
+        "name": "appliances_energy_prediction",
+        "data_id": 46283,
+        "version": "1",
+        "target": "Appliances",
+        "n": 19735,
+        "p": 25,
+        "drop": [
+          "rv1",
+          "rv2"
+        ]
+      },
+      {
+        "id": "R_ames_housing",
+        "name": "ames_housing",
+        "data_id": 43926,
+        "version": "1",
+        "target": "Sale_Price",
+        "n": 2930,
+        "p": 80,
+        "drop": []
+      },
+      {
+        "id": "R_OnlineNewsPopularity",
+        "name": "OnlineNewsPopularity",
+        "data_id": 4545,
+        "version": "1",
+        "target": "shares",
+        "n": 39644,
+        "p": 59,
+        "drop": [
+          "url"
+        ]
+      },
+      {
+        "id": "R_auction_verification",
+        "name": "auction_verification",
+        "data_id": 44958,
+        "version": "7",
+        "target": "verification.time",
+        "n": 2043,
+        "p": 7,
+        "drop": []
+      }
+    ],
+    "HYPOTHESES": [
+      {
+        "id": "H1",
+        "role": "primary",
+        "kind": "superiority",
+        "method": "NN_ASAME_X",
+        "ref": "NN_ASAME",
+        "groups": [
+          "strong_right",
+          "strong_left"
+        ],
+        "metric": "MAE_f0",
+        "text": "ASAME-X lebih baik dari ASAME sisi-sendiri pada noise miring kuat"
+      },
+      {
+        "id": "H2",
+        "role": "secondary",
+        "kind": "noninferiority",
+        "method": "NN_ASAME_X",
+        "ref": "NN_L1",
+        "groups": [
+          "strong_right",
+          "strong_left"
+        ],
+        "metric": "MAE_f0",
+        "text": "(Sekunder) ASAME-X dibandingkan L1 pada noise miring kuat, margin 5%"
+      },
+      {
+        "id": "H3",
+        "role": "primary",
+        "kind": "noninferiority",
+        "method": "NN_ASAME_X",
+        "ref": "NN_Huber",
+        "groups": [
+          "symmetric"
+        ],
+        "metric": "MAE_f0",
+        "text": "ASAME-X tidak kalah dari Huber pada noise simetris (margin 5%)"
+      },
+      {
+        "id": "H4",
+        "role": "primary",
+        "kind": "superiority",
+        "method": "NN_ASAME_X",
+        "ref": "NN_ASAME",
+        "groups": [
+          "strong_left"
+        ],
+        "metric": "MAE_f0",
+        "text": "Aturan sisi-seberang juga bekerja untuk noise miring kiri"
+      },
+      {
+        "id": "H5",
+        "role": "primary",
+        "kind": "superiority",
+        "method": "Hyb_Resid_ASAME_X",
+        "ref": "Hyb_Resid_MSE",
+        "groups": [
+          "real"
+        ],
+        "metric": "MAE",
+        "text": "NN residual ASAME-X lebih baik dari NN residual MSE pada data real"
+      }
+    ],
+    "code_sha256": "fb34fb94c31f1cee73159e8d8eeed768dcbd5290e1d4de5ebe0a8d4ae08dee67"
+  },
+  "freeze_hash": "aa01c83ce15e4abe5765927111cd2673d2e6182f3e5655afcb0126389ba52e1c"
+}

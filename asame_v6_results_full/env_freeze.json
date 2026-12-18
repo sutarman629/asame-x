@@ -1,0 +1,48 @@
+{
+  "RUN_MODE": "freeze",
+  "CFG": {
+    "EPOCHS": 400,
+    "PATIENCE": 30,
+    "BATCH": 128,
+    "LR": 0.001,
+    "WEIGHT_DECAY": 0.0001,
+    "HIDDEN": 64,
+    "K_FOLDS": 5,
+    "THRESH_UPDATE_EVERY": 5,
+    "WARMUP_EPOCHS": 20,
+    "MAX_N_REAL": 5000,
+    "N_TRAIN_LIST": [
+      1000,
+      4000
+    ],
+    "N_TRAIN_SYM": [
+      1000,
+      2000,
+      4000
+    ],
+    "VAL_FRAC": 0.15,
+    "TEST_FRAC": 0.15,
+    "NOISE_SCALE": 1.0,
+    "HUBER_K": 1.345,
+    "TUKEY_K": 4.685,
+    "ASAME_Q": 0.9,
+    "TAIL_Q": 0.9,
+    "NI_MARGIN": 0.05,
+    "ALPHA": 0.05,
+    "N_BOOT": 2000,
+    "MIN_REAL_N": 2000,
+    "MIN_REAL_SKEW": 1.0,
+    "MIN_REAL_DATASETS": 7
+  },
+  "N_JOBS": 46,
+  "ENV": {
+    "python": "3.11.7",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.0",
+    "torch": "2.13.0+cu130",
+    "platform": "Linux-6.12.88+deb13-amd64-x86_64-with-glibc2.41",
+    "n_cpu": 48
+  }
+}

@@ -1,0 +1,22 @@
+\begin{table}
+\caption{Primary contrasts: Holm-adjusted Nadeau--Bengio corrected t-test.}
+\label{tab:primary_counts}
+\begin{tabular}{llrrr}
+\toprule
+ & verdict_nb & better & n.s. & worse \\
+method & reference &  &  &  \\
+\midrule
+\multirow[t]{2}{*}{Hyb_Resid_ASAME} & GBM_L2 & 6 & 16 & 0 \\
+ & Hyb_Resid_MSE & 4 & 18 & 0 \\
+\cline{1-5}
+\multirow[t]{5}{*}{NN_ASAME} & NN_ASAME_rev & 0 & 16 & 6 \\
+ & NN_ASAME_sym & 0 & 16 & 6 \\
+ & NN_Huber & 0 & 16 & 6 \\
+ & NN_L1 & 0 & 16 & 6 \\
+ & NN_MSE & 4 & 18 & 0 \\
+\cline{1-5}
+NN_MBAL & NN_Tukey & 0 & 22 & 0 \\
+\cline{1-5}
+\bottomrule
+\end{tabular}
+\end{table}

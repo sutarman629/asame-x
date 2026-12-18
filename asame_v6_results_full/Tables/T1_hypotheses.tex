@@ -1,0 +1,15 @@
+\begin{table}
+\caption{Pre-registered hypotheses: geometric-mean MAE ratio, 95\% bootstrap CI; Holm over primary hypotheses only (H2 secondary).}
+\label{tab:T1}
+\begin{tabular}{llrrrrrrrll}
+\toprule
+H & role & n_units & R & R_ci_low & R_ci_high & n_better & p & p_holm & verdict & text \\
+\midrule
+H1 & primary & 24 & 0.7901 & 0.7671 & 0.8141 & 24 & 0.0000 & 0.0000 & didukung & ASAME-X lebih baik dari ASAME sisi-sendiri pada noise miring kuat \\
+H2 & secondary & 24 & 0.9955 & 0.9909 & 1.0000 & 18 & 0.0000 & NaN & sekunder: dalam margin & (Sekunder) ASAME-X dibandingkan L1 pada noise miring kuat, margin 5% \\
+H3 & primary & 42 & 1.0036 & 1.0008 & 1.0064 & 16 & 0.0000 & 0.0000 & didukung & ASAME-X tidak kalah dari Huber pada noise simetris (margin 5%) \\
+H4 & primary & 8 & 0.7827 & 0.7379 & 0.8271 & 8 & 0.0039 & 0.0039 & didukung & Aturan sisi-seberang juga bekerja untuk noise miring kiri \\
+H5 & primary & 15 & 0.9811 & 0.9680 & 0.9909 & 15 & 0.0000 & 0.0001 & didukung & NN residual ASAME-X lebih baik dari NN residual MSE pada data real \\
+\bottomrule
+\end{tabular}
+\end{table}

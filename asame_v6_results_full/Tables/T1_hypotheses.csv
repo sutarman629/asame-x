@@ -1,0 +1,6 @@
+H,role,text,method,ref,metric,n_units,R,R_ci_low,R_ci_high,n_better,p,p_holm,verdict
+H1,primary,ASAME-X lebih baik dari ASAME sisi-sendiri pada noise miring kuat,NN_ASAME_X,NN_ASAME,MAE_f0,24,0.7901453725394993,0.767061049169613,0.8140866795480951,24,5.960464477539063e-08,1.7881393432617188e-07,didukung
+H2,secondary,"(Sekunder) ASAME-X dibandingkan L1 pada noise miring kuat, margin 5%",NN_ASAME_X,NN_L1,MAE_f0,24,0.9954635819146226,0.9909146315092929,1.0000319209618684,18,4.1800410527280246e-17,,sekunder: dalam margin
+H3,primary,ASAME-X tidak kalah dari Huber pada noise simetris (margin 5%),NN_ASAME_X,NN_Huber,MAE_f0,42,1.0036271841433824,1.0008455625126988,1.0064228760253469,16,1.9281320831794203e-30,7.712528332717681e-30,didukung
+H4,primary,Aturan sisi-seberang juga bekerja untuk noise miring kiri,NN_ASAME_X,NN_ASAME,MAE_f0,8,0.7826525121305834,0.7379205519167664,0.8271259913574728,8,0.00390625,0.00390625,didukung
+H5,primary,NN residual ASAME-X lebih baik dari NN residual MSE pada data real,Hyb_Resid_ASAME_X,Hyb_Resid_MSE,MAE,15,0.9811406636157711,0.9679910305596949,0.9909095920893757,15,3.0517578125e-05,6.103515625e-05,didukung
